@@ -3,7 +3,7 @@
 set -uo pipefail
 
 # Always run from the repository root (CI_LOCAL_ROOT checks another worktree with
-# this copy of the script; devtool/review.sh uses it)
+# this copy of the script; review.sh uses it)
 REPO_ROOT="$(cd "${CI_LOCAL_ROOT:-$(dirname "${BASH_SOURCE[0]}")/..}" && pwd)"
 
 # Prevent Python bytecode caching (__pycache__) in repository

@@ -9,7 +9,7 @@
 
 ## 作業場所とブランチ(MUST)
 
-- 作業は、タスク指示書(`devtool/delegate.sh` が渡す `TASK_*.md` のパス)で指定されたブランチの**専用 worktree** で行います。worktree は `devtool/flow.sh start <branch>`(または `devtool/delegate.sh`)が、`develop` の worktree の隣に、ブランチ名の `/` を `-` に置き換えて作ります。
+- 作業は、タスク指示書(`delegate.sh` が渡す `TASK_*.md` のパス)で指定されたブランチの**専用 worktree** で行います。worktree は `flow.sh start <branch>`(または `delegate.sh`)が、`develop` の worktree の隣に、ブランチ名の `/` を `-` に置き換えて作ります。
 - **`develop` の worktree や他の worktree のファイルを編集しない。** タスク指示書は読むだけにします(レビュー結果は Claude が書き足します)。
 - タスク指示書は非公開です。指示書の文章(例: 不具合の分析)を、コミットメッセージやコードのコメントにそのまま書き写さないでください。
 - タスク指示書の名前(`TASK_<name>`)も、コミットメッセージ、コードのコメント、docstring、ドキュメントに書かないでください。テストの説明には、何を確かめるかを書きます。
