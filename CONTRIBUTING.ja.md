@@ -14,13 +14,13 @@
 - **`release/X.Y.Z`**: リリースを準備するときに `develop` から分岐します。版の更新などの最終調整をここで行い、`main`(タグ付き)と `develop` の両方にマージします。
 - **`hotfix/*`**: リリース済みの版への緊急の修正のため、`main` から分岐します。`main`(タグ付き)と `develop` の両方にマージします。
 
-作業ブランチごとに git worktree を持ち、`develop` の worktree の隣に作成されます(`devtool/flow.sh start <branch>`)。
+作業ブランチごとに git worktree を持ち、`develop` の worktree の隣に作成されます(`flow.sh start <branch>`)。`flow.sh`・`delegate.sh`・`review.sh`・`tasks.sh` は、このリポジトリに含まれない共通の開発用スクリプトです。プロジェクトの設定(CI スクリプト、版のファイル、タスクのディレクトリ)は、クローンごとの設定から読みます。
 
 ## バージョン
 
 バージョンは `YYYY.M.PATCH`(暦に基づく版番号)に従います。ある年月の最初のリリースは `PATCH=0`(例: `2026.10.0`)です。同じ月の後続のリリースでは `PATCH` を増やします。
 
-バージョンは `qclobot/__version__.py` の `__version_info__` タプルに保存され、`setup.cfg` がこれを読みます。`devtool/flow.sh start release/<version>` と `hotfix/<version>` がこれを更新します。
+バージョンは `qclobot/__version__.py` の `__version_info__` タプルに保存され、`setup.cfg` がこれを読みます。`flow.sh start release/<version>` と `hotfix/<version>` がこれを更新します。
 
 ## テストと CI の実行
 
@@ -69,15 +69,15 @@ scripts/ci-local.sh --help       # 使い方
 1. **タスク指示書**: Claude が `TASK_<name>.md` を作成します。作業ブランチ(`**Branch**:` の行)、対象、完了の定義を書きます。タスク指示書は非公開です。非公開リポジトリ `ProteinDF_private` の `qclobot/tasks/` にあり、`develop` の worktree から `private/` として参照します(git では無視されます)。
 2. **実装**: タスクをエージェントに渡します。ブランチと worktree が無ければ、`develop` の worktree の隣に作成されます。
    ```bash
-   devtool/delegate.sh private/tasks/TASK_<name>.md            # agy(非対話、自動承認)
-   devtool/delegate.sh -a copilot private/tasks/TASK_<name>.md # GitHub Copilot CLI
-   devtool/delegate.sh -i private/tasks/TASK_<name>.md         # 対話モード
+   delegate.sh private/tasks/TASK_<name>.md            # agy(非対話、自動承認)
+   delegate.sh -a copilot private/tasks/TASK_<name>.md # GitHub Copilot CLI
+   delegate.sh -i private/tasks/TASK_<name>.md         # 対話モード
    ```
    出力は `.git/agent-logs/` に保存されます。エージェントがアクセスしてよい追加のディレクトリ(ローカルの ProteinDF_bridge のチェックアウトや AmberTools の場所など)は、`$(git rev-parse --git-common-dir)/delegate.conf` に1行ずつ書きます。エージェントが利用上限で止まると、スクリプトは終了コード 75 で終わります。`-c` で再開するか、`-W` で待ちます。
-3. **レビュー**: Claude が `devtool/review.sh <branch>` を実行します。これは `develop` 側の `scripts/ci-local.sh` を作業ブランチの worktree に対して実行し、結果をタスク指示書に記録します。
-4. **マージ**: ユーザーの承認後に `devtool/flow.sh finish <branch>` を実行します。リリースは `devtool/flow.sh start release/<YYYY.M.PATCH>`(版を更新)と `devtool/flow.sh finish release/<YYYY.M.PATCH>`(`main` へのマージ、タグ付け、`develop` への取り込み)を使います。
+3. **レビュー**: Claude が `review.sh <branch>` を実行します。これは `develop` 側の `scripts/ci-local.sh` を作業ブランチの worktree に対して実行し、結果をタスク指示書に記録します。
+4. **マージ**: ユーザーの承認後に `flow.sh finish <branch>` を実行します。リリースは `flow.sh start release/<YYYY.M.PATCH>`(版を更新)と `flow.sh finish release/<YYYY.M.PATCH>`(`main` へのマージ、タグ付け、`develop` への取り込み)を使います。
 
-`devtool/tasks.sh` は、マージされていないタスクと作業ブランチの一覧を表示します(`--all` でマージ済みも含みます)。これらのスクリプトは何も push しません。
+`tasks.sh` は、マージされていないタスクと作業ブランチの一覧を表示します(`--all` でマージ済みも含みます)。これらのスクリプトは何も push しません。
 
 ## 公開と非公開の情報
 

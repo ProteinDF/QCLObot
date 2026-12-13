@@ -7,7 +7,7 @@ The overall flow is in `CONTRIBUTING.md`. This file lists only what implementati
 
 ## Working location and branch (MUST)
 
-- Work in the **dedicated worktree** of the branch given in the task file (the `TASK_*.md` path that `devtool/delegate.sh` passes). The worktree is created by `devtool/flow.sh start <branch>` (or by `devtool/delegate.sh`), next to the `develop` worktree, with `/` in the branch name replaced by `-`.
+- Work in the **dedicated worktree** of the branch given in the task file (the `TASK_*.md` path that `delegate.sh` passes). The worktree is created by `flow.sh start <branch>` (or by `delegate.sh`), next to the `develop` worktree, with `/` in the branch name replaced by `-`.
 - **Do not edit files in the `develop` worktree or in other worktrees.** Read the task file but do not change it (Claude appends review results).
 - The task file is private. Do not copy its text (for example the analysis of a bug) into commit messages or code comments.
 - Do not write the task file name (`TASK_<name>`) in commit messages, code comments, docstrings, or documents. In test descriptions, say what is checked.

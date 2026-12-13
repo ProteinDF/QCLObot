@@ -14,13 +14,13 @@ This project follows a GitFlow-style branching model.
 - **`release/X.Y.Z`**: branched from `develop` when preparing a release. Final adjustments (version bump, etc.) are made here, then it merges into both `main` (tagged) and `develop`.
 - **`hotfix/*`**: branched from `main` for urgent fixes to a released version. Merges into both `main` (tagged) and `develop`.
 
-Each working branch has its own git worktree, created next to the `develop` worktree (`devtool/flow.sh start <branch>`).
+Each working branch has its own git worktree, created next to the `develop` worktree (`flow.sh start <branch>`). `flow.sh`, `delegate.sh`, `review.sh` and `tasks.sh` are shared development scripts that are not part of this repository; they read the project settings (CI script, version file, task directory) from a per-clone configuration.
 
 ## Versioning
 
 Versions follow `YYYY.M.PATCH` (calendar versioning). The first release in a given year and month is `PATCH=0` (for example `2026.10.0`); later releases in the same month increment `PATCH`.
 
-The version is stored in `qclobot/__version__.py` as the `__version_info__` tuple, which `setup.cfg` reads. `devtool/flow.sh start release/<version>` and `hotfix/<version>` update it.
+The version is stored in `qclobot/__version__.py` as the `__version_info__` tuple, which `setup.cfg` reads. `flow.sh start release/<version>` and `hotfix/<version>` update it.
 
 ## Running tests and CI
 
@@ -69,15 +69,15 @@ After adding, removing or renaming a module under `qclobot/`, update the Sphinx 
 1. **Task file**: Claude writes `TASK_<name>.md` with the working branch (`**Branch**:` line), the targets and the definition of done. Task files are private. They live in the `ProteinDF_private` repository under `qclobot/tasks/`, linked from the `develop` worktree as `private/` (ignored by git).
 2. **Implementation**: hand the task to an agent. The branch and its worktree are created next to the `develop` worktree if they are missing.
    ```bash
-   devtool/delegate.sh private/tasks/TASK_<name>.md            # agy (non-interactive, auto-approve)
-   devtool/delegate.sh -a copilot private/tasks/TASK_<name>.md # GitHub Copilot CLI
-   devtool/delegate.sh -i private/tasks/TASK_<name>.md         # interactive
+   delegate.sh private/tasks/TASK_<name>.md            # agy (non-interactive, auto-approve)
+   delegate.sh -a copilot private/tasks/TASK_<name>.md # GitHub Copilot CLI
+   delegate.sh -i private/tasks/TASK_<name>.md         # interactive
    ```
    Output is saved under `.git/agent-logs/`. Extra directories an agent may access (for example a local ProteinDF_bridge checkout or the AmberTools installation) are listed one per line in `$(git rev-parse --git-common-dir)/delegate.conf`. When an agent stops on its usage limit, the script exits with 75; resume with `-c`, or wait with `-W`.
-3. **Review**: Claude runs `devtool/review.sh <branch>`, which runs the `develop` copy of `scripts/ci-local.sh` against the branch's worktree, and records the result in the task file.
-4. **Merge**: after the user approves, `devtool/flow.sh finish <branch>`. Releases use `devtool/flow.sh start release/<YYYY.M.PATCH>` (bumps the version) and `devtool/flow.sh finish release/<YYYY.M.PATCH>` (merges into `main`, tags, merges back into `develop`).
+3. **Review**: Claude runs `review.sh <branch>`, which runs the `develop` copy of `scripts/ci-local.sh` against the branch's worktree, and records the result in the task file.
+4. **Merge**: after the user approves, `flow.sh finish <branch>`. Releases use `flow.sh start release/<YYYY.M.PATCH>` (bumps the version) and `flow.sh finish release/<YYYY.M.PATCH>` (merges into `main`, tags, merges back into `develop`).
 
-`devtool/tasks.sh` lists unmerged tasks and working branches (`--all` includes merged tasks). Nothing is pushed by these scripts.
+`tasks.sh` lists unmerged tasks and working branches (`--all` includes merged tasks). Nothing is pushed by these scripts.
 
 ## Public and private information
 
