@@ -20,44 +20,44 @@ msgstr ""
 
 #: ../../source/180_modeler_keyword.rst:3
 msgid "explanation of QCLObot-modeler YAML File"
-msgstr ""
+msgstr "QCLObot-modeler の YAML ファイルの説明"
 
 #: ../../source/180_modeler_keyword.rst:5
 msgid "QCLObot-modeler playbook is separated by following two parts:"
-msgstr ""
+msgstr "QCLObot-modeler のプレイブックは、次の 2 つの部分に分かれます。"
 
 #: ../../source/180_modeler_keyword.rst:7
 #: ../../source/180_modeler_keyword.rst:16
 msgid "vars section"
-msgstr ""
+msgstr "vars セクション"
 
 #: ../../source/180_modeler_keyword.rst:9
 msgid "definition of variables"
-msgstr ""
+msgstr "変数の定義"
 
 #: ../../source/180_modeler_keyword.rst:11
 #: ../../source/180_modeler_keyword.rst:23
 msgid "tasks section"
-msgstr ""
+msgstr "tasks セクション"
 
 #: ../../source/180_modeler_keyword.rst:13
 msgid "definition of task for general and for frame molecule"
-msgstr ""
+msgstr "一般の分子とフレーム分子のタスクの定義"
 
 #: ../../source/180_modeler_keyword.rst:18
 msgid ""
 "Declare the variable. The declared variables can be used with "
 "\"with_items\" and so on."
-msgstr ""
+msgstr "変数を宣言します。宣言した変数は、\"with_items\" などで使えます。"
 
 #: ../../source/180_modeler_keyword.rst:25
 msgid "The tasks section is consist of three parts:"
-msgstr ""
+msgstr "tasks セクションは、次の部分からなります。"
 
 #: ../../source/180_modeler_keyword.rst:27
 #: ../../source/180_modeler_keyword.rst:31
 msgid "protonate"
-msgstr ""
+msgstr "protonate"
 
 #: ../../source/180_modeler_keyword.rst:33
 msgid "Protonate the molecule."
@@ -65,7 +65,7 @@ msgstr "分子に水素を付加します。"
 
 #: ../../source/180_modeler_keyword.rst:35
 msgid "src"
-msgstr ""
+msgstr "src"
 
 #: ../../source/180_modeler_keyword.rst:37
 msgid "Specify the PDB file."
@@ -97,70 +97,70 @@ msgstr "``bridge`` の場合のヒスチジンのプロトン化の方法です�
 
 #: ../../source/180_modeler_keyword.rst:48
 msgid "neutralize"
-msgstr ""
+msgstr "neutralize"
 
 #: ../../source/180_modeler_keyword.rst:50
 msgid "Add ions to neutralize. Ignore ions on the ion-pairs."
-msgstr ""
+msgstr "中和のためのイオンを加えます。イオン対になっているイオンは無視します。"
 
 #: ../../source/180_modeler_keyword.rst:62
 msgid "opt"
-msgstr ""
+msgstr "opt"
 
 #: ../../source/180_modeler_keyword.rst:64
 msgid "Do energy minimization simulation."
-msgstr ""
+msgstr "エネルギー最小化の計算を行います。"
 
 #: ../../source/180_modeler_keyword.rst:66
 #: ../../source/180_modeler_keyword.rst:100
 msgid "reference"
-msgstr ""
+msgstr "reference"
 
 #: ../../source/180_modeler_keyword.rst:68
 #: ../../source/180_modeler_keyword.rst:102
 msgid "Specify the task to be the input structure."
-msgstr ""
+msgstr "入力の構造とするタスクを指定します。"
 
 #: ../../source/180_modeler_keyword.rst:70
 #: ../../source/180_modeler_keyword.rst:109
 msgid "belly_mask:"
-msgstr ""
+msgstr "belly_mask:"
 
 #: ../../source/180_modeler_keyword.rst:72
 #: ../../source/180_modeler_keyword.rst:111
 msgid "(option)"
-msgstr ""
+msgstr "(省略可)"
 
 #: ../../source/180_modeler_keyword.rst:74
 #: ../../source/180_modeler_keyword.rst:113
 msgid ""
 "Use the belly method. The force of a specified molecule is considered to "
 "be zero."
-msgstr ""
+msgstr "belly 法を使います。指定した分子に働く力は、ゼロとみなされます。"
 
 #: ../../source/180_modeler_keyword.rst:90
 msgid "md"
-msgstr ""
+msgstr "md"
 
 #: ../../source/180_modeler_keyword.rst:92
 msgid "Run molecular dynamics simulation."
-msgstr ""
+msgstr "分子動力学の計算を行います。"
 
 #: ../../source/180_modeler_keyword.rst:94
 msgid "name"
-msgstr ""
+msgstr "name"
 
 #: ../../source/180_modeler_keyword.rst:96
 msgid ""
 "(mandatory) Give this task a name. A directory of this name is created. "
 "The task is executed in this directory."
-msgstr ""
+msgstr "(必須)このタスクに名前を付けます。この名前のディレクトリが作られ、タスクはそのディレクトリで実行されます。"
 
 #: ../../source/180_modeler_keyword.rst:104
 msgid "solvation:"
-msgstr ""
+msgstr "solvation:"
 
 #: ../../source/180_modeler_keyword.rst:106
 msgid "(option) Specify the solvation model."
-msgstr ""
+msgstr "(省略可)溶媒和のモデルを指定します。"
 
