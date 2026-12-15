@@ -61,7 +61,7 @@ msgstr ""
 
 #: ../../source/180_modeler_keyword.rst:33
 msgid "Protonate the molecule."
-msgstr ""
+msgstr "分子に水素を付加します。"
 
 #: ../../source/180_modeler_keyword.rst:35
 msgid "src"
@@ -69,7 +69,31 @@ msgstr ""
 
 #: ../../source/180_modeler_keyword.rst:37
 msgid "Specify the PDB file."
-msgstr ""
+msgstr "PDB ファイルを指定します。"
+
+#: ../../source/180_modeler_keyword.rst
+msgid "backend"
+msgstr "backend"
+
+#: ../../source/180_modeler_keyword.rst
+msgid "Specify the program that adds hydrogen atoms: ``reduce`` (default, AmberTools reduce) or ``bridge`` (``add_missing_hydrogens`` of ProteinDF_bridge). The ``bridge`` backend does not need reduce. It places rotatable hydrogens (OH, SH, CH3) in the ideal conformation of the CCD without optimizing them, and adds ``H1``-``H3`` and ``HXT`` to the terminal residues."
+msgstr "水素原子を付加するプログラムを指定します。``reduce``(既定値、AmberTools の reduce)または ``bridge``(ProteinDF_bridge の ``add_missing_hydrogens``)です。``bridge`` は reduce を必要としません。回転できる水素(OH、SH、CH3)は、最適化せず、CCD の理想配座のまま置きます。また、末端の残基に ``H1``〜``H3`` と ``HXT`` を付けます。"
+
+#: ../../source/180_modeler_keyword.rst
+msgid "reduce_path"
+msgstr "reduce_path"
+
+#: ../../source/180_modeler_keyword.rst
+msgid "Path of the reduce executable (backend ``reduce``). If omitted, the environment variable ``QCLOBOT_REDUCE``, ``$AMBERHOME/bin/reduce`` and ``reduce`` on ``PATH`` are tried in this order."
+msgstr "reduce の実行ファイルのパスです(backend が ``reduce`` の場合)。省略すると、環境変数 ``QCLOBOT_REDUCE``、``$AMBERHOME/bin/reduce``、``PATH`` 上の ``reduce`` の順に探します。"
+
+#: ../../source/180_modeler_keyword.rst
+msgid "his"
+msgstr "his"
+
+#: ../../source/180_modeler_keyword.rst
+msgid "Histidine protonation mode of the ``bridge`` backend: ``auto`` (default) or ``hip``."
+msgstr "``bridge`` の場合のヒスチジンのプロトン化の方法です。``auto``(既定値)または ``hip`` です。"
 
 #: ../../source/180_modeler_keyword.rst:48
 msgid "neutralize"
