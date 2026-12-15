@@ -6,6 +6,7 @@ import cProfile
 from pstats import Stats
 
 from qclobot.qcmodeler import QcModeler
+from qclobot.qcprotonate import find_reduce
 import proteindf_bridge as bridge
 
 use_profiler = False
@@ -23,6 +24,7 @@ class TestQcModeler(unittest.TestCase):
             p.sort_stats ('cumtime')
             p.print_stats()
 
+    @unittest.skipIf(find_reduce() is None, "reduce is not found")
     def test_run(self):
         pr = cProfile.Profile()
         pr.enable()

@@ -36,7 +36,9 @@ Options:
 Available Jobs:
   unit             Run unittest (tests/test_*.py) on a copy of the working tree.
                    Requires AMBERHOME (with bin/tleap, bin/sander, bin/ambpdb,
-                   bin/reduce) and an importable proteindf_bridge.
+                   and an importable proteindf_bridge. reduce is optional
+                   (QCLOBOT_REDUCE, $AMBERHOME/bin/reduce or PATH); the
+                   tests that need it are skipped when it is not found.
   docs             Build English and Japanese Sphinx documentation in an isolated venv
   all              Run all default jobs (${ALL_DEFAULT_JOBS[*]})
 
@@ -47,7 +49,7 @@ Environment Variables:
 
 Prerequisites:
   - Python 3.9+ with venv support
-  - AmberTools (tleap, sander, ambpdb, reduce) for the unit job
+  - AmberTools (tleap, sander, ambpdb) for the unit job; reduce is optional
   - ProteinDF_bridge installed in \$PYTHON (imported by the tests)
 
 Failure Handling:
@@ -80,7 +82,7 @@ job_unit() {
         return 1
     fi
     local tool
-    for tool in tleap sander ambpdb reduce; do
+    for tool in tleap sander ambpdb; do
         if [ ! -x "$AMBERHOME/bin/$tool" ]; then
             echo "[unit] error: missing executable: $AMBERHOME/bin/$tool" >&2
             return 1

@@ -56,9 +56,11 @@ class QcModeler(QcControlObject):
         assert(isinstance(name, str))
         assert(isinstance(args, dict))
 
-        backend = "reduce"
+        backend = args.get("backend", "reduce")
         prot_obj = QcProtonate(name=name,
-                               backend=backend)
+                               backend=backend,
+                               reduce_path=args.get("reduce_path", None),
+                               his=args.get("his", "auto"))
 
         input_model = self._get_input_model(args)
         prot_obj.model = input_model

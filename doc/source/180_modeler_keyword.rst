@@ -36,12 +36,31 @@ Protonate the molecule.
 
 Specify the PDB file.
 
+- backend
+
+Specify the program that adds hydrogen atoms: ``reduce`` (default, AmberTools
+reduce) or ``bridge`` (``add_missing_hydrogens`` of ProteinDF_bridge).
+The ``bridge`` backend does not need reduce. It places rotatable hydrogens
+(OH, SH, CH3) in the ideal conformation of the CCD without optimizing them,
+and adds ``H1``-``H3`` and ``HXT`` to the terminal residues.
+
+- reduce_path
+
+Path of the reduce executable (backend ``reduce``).
+If omitted, the environment variable ``QCLOBOT_REDUCE``,
+``$AMBERHOME/bin/reduce`` and ``reduce`` on ``PATH`` are tried in this order.
+
+- his
+
+Histidine protonation mode of the ``bridge`` backend: ``auto`` (default) or ``hip``.
+
 
 .. code-block:: yaml
 
   - name: 2MGO
     protonate:
       src: 2mgo.pdb
+      backend: bridge
 
 
 neutralize
