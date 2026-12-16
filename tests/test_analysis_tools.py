@@ -285,23 +285,25 @@ class TestQcFrameMolecule(unittest.TestCase):
             out_path = os.path.join(tmpdir, "restructured.brd")
 
             ref = bridge.AtomGroup()
-            ref_c = bridge.AtomGroup()
+            model1 = bridge.AtomGroup()
+            chain_a = bridge.AtomGroup()
             c1 = bridge.Atom()
             c1.symbol = "C"
             c1.xyz = bridge.Position(2.0, 0.0, 0.0)
-            ref_c.set_atom("C1", c1)
-            ref.set_group("ref_c", ref_c)
+            chain_a.set_atom("C1", c1)
+            model1.set_group("A", chain_a)
 
-            ref_h = bridge.AtomGroup()
-            h2 = bridge.Atom()
-            h2.symbol = "H"
-            h2.xyz = bridge.Position(0.0, 0.0, 0.74)
-            ref_h.set_atom("H2", h2)
+            chain_b = bridge.AtomGroup()
             h1 = bridge.Atom()
             h1.symbol = "H"
             h1.xyz = bridge.Position(0.0, 0.0, 0.0)
-            ref_h.set_atom("H1", h1)
-            ref.set_group("ref_h", ref_h)
+            chain_b.set_atom("H1", h1)
+            h2 = bridge.Atom()
+            h2.symbol = "H"
+            h2.xyz = bridge.Position(0.0, 0.0, 0.74)
+            chain_b.set_atom("H2", h2)
+            model1.set_group("B", chain_b)
+            ref.set_group("model_1", model1)
 
             bridge.save_atomgroup(ref, ref_path)
 
@@ -313,13 +315,18 @@ class TestQcFrameMolecule(unittest.TestCase):
             self.assertTrue(os.path.isfile(out_path))
 
             loaded = bridge.load_atomgroup(out_path)
-            group_names = [name for name, _ in loaded.groups()]
-            self.assertEqual(group_names, ["ref_c", "ref_h"])
+            top_group_names = [name for name, _ in loaded.groups()]
+            self.assertEqual(top_group_names, ["model_1"])
+            model = loaded["model_1"]
+            self.assertIn("A", [name for name, _ in model.groups()])
+            self.assertIn("B", [name for name, _ in model.groups()])
+            self.assertEqual([a.symbol for a in model["A"].get_atom_list()], ["C"])
+            self.assertEqual([a.symbol for a in model["B"].get_atom_list()], ["H", "H"])
             atoms = loaded.get_atom_list()
             self.assertEqual([a.symbol for a in atoms], ["C", "H", "H"])
             self.assertLess(atoms[0].xyz.distance_from(bridge.Position(2.0, 0.0, 0.0)), 1.0e-5)
-            self.assertLess(atoms[1].xyz.distance_from(bridge.Position(0.0, 0.0, 0.74)), 1.0e-5)
-            self.assertLess(atoms[2].xyz.distance_from(bridge.Position(0.0, 0.0, 0.0)), 1.0e-5)
+            self.assertLess(atoms[1].xyz.distance_from(bridge.Position(0.0, 0.0, 0.0)), 1.0e-5)
+            self.assertLess(atoms[2].xyz.distance_from(bridge.Position(0.0, 0.0, 0.74)), 1.0e-5)
 
     def test_calc_charges_option_assigns_population(self):
         with tempfile.TemporaryDirectory() as tmpdir:
