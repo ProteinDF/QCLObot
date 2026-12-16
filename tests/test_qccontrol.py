@@ -194,6 +194,24 @@ class TestAddCH3(_FrameBuilderTestBase):
                     },
                 ])
 
+    def test_add_ch3_missing_root_raises_error(self):
+        with self.assertLogs("qclobot.qccontrol", level="CRITICAL"):
+            with self.assertRaises(QcControlError):
+                self._run_scenario([
+                    {"name": "default", "brd_file": self.brd_path, "basis_set": "DZVP2"},
+                    {
+                        "name": "frame_bad_root",
+                        "fragments": [
+                            {
+                                "name": "cap_ch3",
+                                "add_CH3": True,
+                                "displacement": "/model_1/A/1/CA",
+                                "root": "/model_1/A/1/NONEXISTENT",
+                            }
+                        ],
+                    },
+                ])
+
 
 class TestAddAceAndNme(_FrameBuilderTestBase):
     def test_add_ace_elements_and_count(self):
@@ -390,6 +408,76 @@ class TestAtomlist(_FrameBuilderTestBase):
         atoms = frame.frame_molecule.get_atom_list()
         self.assertEqual(len(atoms), 1)
         self.assertEqual(Counter(a.symbol for a in atoms), Counter({"O": 1}))
+
+    def test_atomlist_string_four_elements(self):
+        ctrl = self._run_scenario([
+            {"name": "default", "brd_file": self.brd_path, "basis_set": "DZVP2"},
+            {
+                "name": "frame_water_str",
+                "fragments": [
+                    {
+                        "name": "wat",
+                        "atomlist": [
+                            "O 0.0 0.0 0.0",
+                            "H 0.0 0.757 0.586",
+                            "H 0.0 -0.757 0.586",
+                        ],
+                    }
+                ],
+            },
+        ])
+
+        frame = ctrl.get_frame("frame_water_str")
+        atoms = frame.frame_molecule.get_atom_list()
+        self.assertEqual(len(atoms), 3)
+        self.assertEqual(Counter(a.symbol for a in atoms), Counter({"O": 1, "H": 2}))
+
+        expected = [
+            ("O", (0.0, 0.0, 0.0), 0.0),
+            ("H", (0.0, 0.757, 0.586), 0.0),
+            ("H", (0.0, -0.757, 0.586), 0.0),
+        ]
+        for atom, (sym, (x, y, z), charge) in zip(atoms, expected):
+            self.assertEqual(atom.symbol, sym)
+            self.assertAlmostEqual(atom.xyz.x, x)
+            self.assertAlmostEqual(atom.xyz.y, y)
+            self.assertAlmostEqual(atom.xyz.z, z)
+            self.assertAlmostEqual(atom.charge, charge)
+
+    def test_atomlist_string_five_elements_with_charges_and_dummy_x(self):
+        ctrl = self._run_scenario([
+            {"name": "default", "brd_file": self.brd_path, "basis_set": "DZVP2"},
+            {
+                "name": "frame_charges_str",
+                "fragments": [
+                    {
+                        "name": "charges",
+                        "atomlist": [
+                            "X 1.0 2.0 3.0 -0.5",
+                            "X -1.0 0.5 2.5 0.75",
+                            "Na 0.0 0.0 5.0 1.0",
+                        ],
+                    }
+                ],
+            },
+        ])
+
+        frame = ctrl.get_frame("frame_charges_str")
+        atoms = frame.frame_molecule.get_atom_list()
+        self.assertEqual(len(atoms), 3)
+        self.assertEqual(Counter(a.symbol for a in atoms), Counter({"X": 2, "Na": 1}))
+
+        expected = [
+            ("X", (1.0, 2.0, 3.0), -0.5),
+            ("X", (-1.0, 0.5, 2.5), 0.75),
+            ("Na", (0.0, 0.0, 5.0), 1.0),
+        ]
+        for atom, (sym, (x, y, z), charge) in zip(atoms, expected):
+            self.assertEqual(atom.symbol, sym)
+            self.assertAlmostEqual(atom.xyz.x, x)
+            self.assertAlmostEqual(atom.xyz.y, y)
+            self.assertAlmostEqual(atom.xyz.z, z)
+            self.assertAlmostEqual(atom.charge, charge)
 
 
 class TestBrdSelect(_FrameBuilderTestBase):
