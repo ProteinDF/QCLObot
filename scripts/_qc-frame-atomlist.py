@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 
 import os
+import sys
 import argparse
 import pprint
 
@@ -45,7 +46,8 @@ def main():
 
     atomgroup = bridge.AtomGroup()
     if not os.path.isdir(frame_name):
-        sys.stderr.write("not found: {0}".format(frame_name))
+        sys.stderr.write("not found: {0}\n".format(frame_name))
+        sys.exit(1)
 
     frame = qclo.QcFrame(frame_name)
     group_index = 0
