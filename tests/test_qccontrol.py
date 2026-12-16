@@ -382,32 +382,68 @@ class TestAtomlist(_FrameBuilderTestBase):
         self.assertAlmostEqual(atoms[0].charge, 0.0)
         self.assertAlmostEqual(atoms[1].charge, -1.0)
 
-    def test_atomlist_invalid_element_count_logs_error_and_skips(self):
-        with self.assertLogs("qclobot.qccontrol", level="ERROR") as log_ctx:
-            ctrl = self._run_scenario([
-                {"name": "default", "brd_file": self.brd_path, "basis_set": "DZVP2"},
-                {
-                    "name": "frame_invalid",
-                    "fragments": [
+    def test_atomlist_invalid_element_count_raises_error(self):
+        invalid_lines = [
+            ["H", 0.0, 0.0],
+            ["X", 1.0, 2.0, 3.0, -1.0, 99.0],
+            "H 0.0 0.0",
+        ]
+        for bad_line in invalid_lines:
+            with self.subTest(bad_line=bad_line):
+                with self.assertRaises(QcControlError) as ctx:
+                    self._run_scenario([
+                        {"name": "default", "brd_file": self.brd_path, "basis_set": "DZVP2"},
                         {
-                            "name": "bad_list",
-                            "atomlist": [
-                                ["H", 0.0, 0.0],
-                                ["O", 0.0, 0.0, 0.0],
-                                ["X", 1.0, 2.0, 3.0, -1.0, 99.0],
+                            "name": "frame_invalid",
+                            "fragments": [
+                                {
+                                    "name": "bad_list",
+                                    "atomlist": [
+                                        ["O", 0.0, 0.0, 0.0],
+                                        bad_line,
+                                    ],
+                                }
                             ],
-                        }
-                    ],
-                },
-            ])
+                        },
+                    ])
+                expected_in_err = str(bad_line.split() if isinstance(bad_line, str) else bad_line)
+                self.assertIn(expected_in_err, str(ctx.exception))
 
-        error_messages = [m for m in log_ctx.output if "mismatch atom data size" in m]
-        self.assertEqual(len(error_messages), 2)
+    def test_atomlist_invalid_item_type_raises_error(self):
+        for bad_item in [123, {"symbol": "O"}]:
+            with self.subTest(bad_item=bad_item):
+                with self.assertRaises(QcControlError) as ctx:
+                    self._run_scenario([
+                        {"name": "default", "brd_file": self.brd_path, "basis_set": "DZVP2"},
+                        {
+                            "name": "frame_invalid_item",
+                            "fragments": [
+                                {
+                                    "name": "bad_item",
+                                    "atomlist": [bad_item],
+                                }
+                            ],
+                        },
+                    ])
+                self.assertIn(str(bad_item), str(ctx.exception))
 
-        frame = ctrl.get_frame("frame_invalid")
-        atoms = frame.frame_molecule.get_atom_list()
-        self.assertEqual(len(atoms), 1)
-        self.assertEqual(Counter(a.symbol for a in atoms), Counter({"O": 1}))
+    def test_atomlist_not_list_raises_error(self):
+        for bad_atomlist in ["O 0.0 0.0 0.0", {"O": [0.0, 0.0, 0.0]}, 123]:
+            with self.subTest(bad_atomlist=bad_atomlist):
+                with self.assertRaises(QcControlError) as ctx:
+                    self._run_scenario([
+                        {"name": "default", "brd_file": self.brd_path, "basis_set": "DZVP2"},
+                        {
+                            "name": "frame_not_list",
+                            "fragments": [
+                                {
+                                    "name": "not_list",
+                                    "atomlist": bad_atomlist,
+                                }
+                            ],
+                        },
+                    ])
+                self.assertIn(str(bad_atomlist), str(ctx.exception))
 
     def test_atomlist_string_four_elements(self):
         ctrl = self._run_scenario([

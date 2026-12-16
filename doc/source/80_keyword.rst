@@ -183,6 +183,11 @@ or by array object as following:
           - [O, -7.328, -30.909,  17.923]
           - [H, -6.026, -31.757,  17.909]                
 
+Each item must be a list or whitespace-separated string with 4 elements
+(symbol and x, y, z coordinates) or 5 elements (adding charge), or a
+Bridge path starting with ``/``.
+If ``atomlist`` is not a list, or any item has an invalid type or number
+of elements, ``QcControlError`` is raised.
        
 * add_CH3
 
