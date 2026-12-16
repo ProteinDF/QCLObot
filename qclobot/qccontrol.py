@@ -587,7 +587,7 @@ class QcControl(QcControlObject):
         atomgroup_C2 = atomgroup_C2.get_atom_list()
         if len(atomgroup_C2) == 0:
             logger.critical("cannnot find displacement atom: key={}".format(brd_select_C2))
-            raise QcControlError('No atoms found for "root" in add_CH3')
+            raise QcControlError('No atoms found for "root" in add_CH3', brd_select_C2)
         atom_C2 = atomgroup_C2[0]
         ag_CH3 = self._modeling.add_methyl(atom_C1, atom_C2)
         ag_CH3.set_atom("C", atom_C1)
@@ -681,15 +681,15 @@ class QcControl(QcControlObject):
                         # case [H, 1.00, 2.00, 3.00]
                         atom = bridge.Atom()
                         atom.symbol = line[0]
-                        atom.xyz = bridge.Position(line[1], line[2], line[3])
+                        atom.xyz = bridge.Position(float(line[1]), float(line[2]), float(line[3]))
                         atomgroup.set_atom(index, atom)
                         index += 1
                     elif len(line) == 5:
                         # case [X, 1,00, 2.00, 3.00, -1.0] for dummy charge
                         atom = bridge.Atom()
                         atom.symbol = line[0]
-                        atom.xyz = bridge.Position(line[1], line[2], line[3])
-                        atom.charge = line[4]
+                        atom.xyz = bridge.Position(float(line[1]), float(line[2]), float(line[3]))
+                        atom.charge = float(line[4])
                         atomgroup.set_atom(index, atom)
                         index += 1
                     else:
