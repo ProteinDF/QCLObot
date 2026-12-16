@@ -199,6 +199,23 @@ class TestQcInfoFrame(unittest.TestCase):
         for atom, expected_charge in zip(atoms, [0.9, 1.1, 6.0]):
             self.assertAlmostEqual(atom.charge, expected_charge, places=5)
 
+    def test_nonexistent_directory_prints_message_and_exits_with_error(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            missing_dir = os.path.join(tmpdir, "missing_frame")
+            stdout_buf = io.StringIO()
+            stderr_buf = io.StringIO()
+            with mock.patch.object(self.cli.qclo, "QcFrame") as mock_frame, \
+                    mock.patch.object(sys, "argv", ["qc-info-frame.py", missing_dir]), \
+                    contextlib.redirect_stdout(stdout_buf), \
+                    contextlib.redirect_stderr(stderr_buf), \
+                    self.assertRaises(SystemExit) as cm:
+                self.cli.main()
+
+        self.assertNotEqual(cm.exception.code, 0)
+        self.assertIn("{} is not directory.".format(missing_dir), stdout_buf.getvalue())
+        self.assertEqual(stderr_buf.getvalue(), "")
+        mock_frame.assert_not_called()
+
     def test_missing_argument_exits_with_error(self):
         with self.assertRaises(SystemExit) as cm:
             _run_cli(self.cli, ["qc-info-frame.py"])
@@ -416,6 +433,23 @@ class TestQcFrameAtomList(unittest.TestCase):
 
         self.assertEqual(len(atoms), 2)
         self.assertEqual([a.symbol for a in atoms], ["H", "H"])
+
+    def test_nonexistent_directory_writes_stderr_and_exits_with_error(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            missing_dir = os.path.join(tmpdir, "missing_frame")
+            stdout_buf = io.StringIO()
+            stderr_buf = io.StringIO()
+            with mock.patch.object(self.cli.qclo, "QcFrame") as mock_frame, \
+                    mock.patch.object(sys, "argv", ["_qc-frame-atomlist.py", missing_dir]), \
+                    contextlib.redirect_stdout(stdout_buf), \
+                    contextlib.redirect_stderr(stderr_buf), \
+                    self.assertRaises(SystemExit) as cm:
+                self.cli.main()
+
+        self.assertNotEqual(cm.exception.code, 0)
+        self.assertEqual(stdout_buf.getvalue(), "")
+        self.assertEqual(stderr_buf.getvalue(), "not found: {}\n".format(missing_dir))
+        mock_frame.assert_not_called()
 
     def test_missing_argument_exits_with_error(self):
         with self.assertRaises(SystemExit) as cm:
