@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 
 import os
+import sys
 import argparse
 import pprint
 
@@ -62,7 +63,8 @@ def main():
             print(frame_molecule)
 
     else:
-        print("{} is not directory.".format(frame))
+        print("{} is not directory.".format(frame_name))
+        sys.exit(1)
 
 
 if __name__ == '__main__':
