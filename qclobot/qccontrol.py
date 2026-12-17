@@ -659,7 +659,7 @@ class QcControl(QcControlObject):
         if isinstance(atomlist, list):
             for line in atomlist:
                 if isinstance(line, str):
-                    if line[0] == "/":
+                    if line.startswith("/"):
                         # case '/model/...'
                         brd_select = line
                         brd_file_path = frg_data.get("brd_file")
@@ -694,10 +694,13 @@ class QcControl(QcControlObject):
                         index += 1
                     else:
                         logger.error("mismatch atom data size: {}".format(str(line)))
+                        raise QcControlError(line, "mismatch atom data size")
                 else:
-                    logger.error("atomlist item shuld be array or string: {}".format(str(line)))
+                    logger.error("atomlist item should be array or string: {}".format(str(line)))
+                    raise QcControlError(line, "atomlist item should be array or string")
         else:
-            logger.error("atomlist shuld be list: {}".format(str(atomlist)))
+            logger.error("atomlist should be list: {}".format(str(atomlist)))
+            raise QcControlError(atomlist, "atomlist should be list")
 
         frg = QcFragment(atomgroup)
         self._set_basis_set(
