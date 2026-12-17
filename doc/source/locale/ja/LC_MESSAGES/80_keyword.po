@@ -155,6 +155,15 @@ msgstr ""
 "``atomlist`` "
 "は配列オブジェクトである必要があります。また、それぞれの原子はスペースで区切られるか、以下のような配列オブジェクトである必要があります。"
 
+#: ../../source/80_keyword.rst:186
+msgid ""
+"Each item must be a list or whitespace-separated string with 4 elements "
+"(symbol and x, y, z coordinates) or 5 elements (adding charge), or a "
+"Bridge path starting with ``/``. If ``atomlist`` is not a list, or any item "
+"has an invalid type or number of elements, ``QcControlError`` is raised."
+msgstr ""
+"各項目は、4 要素(元素記号と x, y, z 座標)または 5 要素(さらに電荷)のリストまたは空白で区切った文字列、あるいは ``/`` で始まる Bridge パスでなければなりません。``atomlist`` がリストでない場合、または項目の型や要素数が不正な場合は、``QcControlError`` が発生します。"
+
 #: ../../source/80_keyword.rst:165
 msgid "add_CH3"
 msgstr ""
