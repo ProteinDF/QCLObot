@@ -142,6 +142,10 @@ msgstr ""
 msgid "The atomlist is an array object. Each atom is defined by string separated white space, or by array object as following:"
 msgstr ""
 
+#: ../../source/80_keyword.rst:186
+msgid "Each item must be a list or whitespace-separated string with 4 elements (symbol and x, y, z coordinates) or 5 elements (adding charge), or a Bridge path starting with ``/``. If ``atomlist`` is not a list, or any item has an invalid type or number of elements, ``QcControlError`` is raised."
+msgstr ""
+
 #: ../../source/80_keyword.rst:165
 msgid "add_CH3"
 msgstr ""
