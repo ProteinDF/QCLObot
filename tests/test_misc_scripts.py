@@ -179,6 +179,33 @@ class TestRespCharge(unittest.TestCase):
             self.assertIn("writing: {}".format(output_brd), stdout)
             self.assertTrue(os.path.isfile(output_brd))
 
+    def test_without_output_option_prints_charged_atomgroup_to_stdout(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            input_brd = _write_two_atom_brd(tmpdir, "input.brd")
+            charged_model = _build_two_atom_model(
+                n_charge=-0.4157,
+                ca_charge=0.4157,
+            )
+
+            class FakeAmberObject(object):
+                def __init__(self, name=""):
+                    self.name = name
+                    self.model = None
+                    self.output_model = None
+
+                def charge(self):
+                    self.output_model = charged_model
+
+            with mock.patch.object(self.cli.qclo, "AmberObject", FakeAmberObject), \
+                    mock.patch.object(self.cli.bridge, "save_msgpack") as mock_save:
+                stdout, _ = _run_cli(self.cli, ["resp-charge.py", input_brd])
+
+            expected = bridge.AtomGroup()
+            expected.set_group("model_1", charged_model)
+            self.assertEqual(stdout, "{}\n".format(expected))
+            mock_save.assert_not_called()
+            self.assertEqual(os.listdir(tmpdir), ["input.brd"])
+
     def test_missing_file_argument_exits_with_error(self):
         with self.assertRaises(SystemExit) as cm:
             _run_cli(self.cli, ["resp-charge.py"])
