@@ -29,6 +29,14 @@ def _load_modeler_cli_module():
     spec.loader.exec_module(module)
     return module
 
+def _has_tleap():
+    amberhome = os.environ.get("AMBERHOME", "")
+    if not amberhome:
+        return False
+    tleap_path = os.path.join(amberhome, "bin", "tleap")
+    return os.path.isfile(tleap_path) and os.access(tleap_path, os.X_OK)
+
+
 use_profiler = False
 
 class TestQcModeler(unittest.TestCase):
@@ -45,6 +53,7 @@ class TestQcModeler(unittest.TestCase):
             p.print_stats()
 
     @unittest.skipIf(find_reduce() is None, "reduce is not found")
+    @unittest.skipUnless(_has_tleap(), "tleap ($AMBERHOME/bin/tleap) is not found")
     def test_run(self):
         pr = cProfile.Profile()
         pr.enable()
@@ -53,7 +62,8 @@ class TestQcModeler(unittest.TestCase):
         modeler.run("./data/sample/modeler.yml")
 
         pr.disable()
-        pr.dump_stats('test_modeler.profile')
+        with tempfile.TemporaryDirectory() as tmpdir:
+            pr.dump_stats(os.path.join(tmpdir, "test_modeler.profile"))
 
 
 class TestQcModelerTaskDispatch(unittest.TestCase):

@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
+import os
 import unittest
 import cProfile
 from pstats import Stats
@@ -9,6 +10,16 @@ from qclobot.amberobject import AmberObject
 from qclobot.utils import get_model
 import proteindf_bridge as bridge
 
+
+def _has_tleap():
+    amberhome = os.environ.get("AMBERHOME", "")
+    if not amberhome:
+        return False
+    tleap_path = os.path.join(amberhome, "bin", "tleap")
+    return os.path.isfile(tleap_path) and os.access(tleap_path, os.X_OK)
+
+
+@unittest.skipUnless(_has_tleap(), "tleap ($AMBERHOME/bin/tleap) is not found")
 class TestAmberObject(unittest.TestCase):
     def setUp(self):
         pass
