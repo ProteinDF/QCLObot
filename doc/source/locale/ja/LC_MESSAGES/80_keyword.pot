@@ -122,6 +122,18 @@ msgstr ""
 msgid "All frame require the name. Based of this name value, the working directory is created on the current directory."
 msgstr ""
 
+#: ../../source/80_keyword.rst:148
+msgid "pdf_extra_keywords"
+msgstr ""
+
+#: ../../source/80_keyword.rst:151
+msgid "Accepts a dictionary of arbitrary ProteinDF keywords under a frame definition. Each key-value pair is passed directly to the ProteinDF input as ``<key> = <value>``. If specified in the ``default`` task, other frames inherit the setting."
+msgstr ""
+
+#: ../../source/80_keyword.rst:155
+msgid "Refer to the ProteinDF documentation for available keywords and their values. QCLObot does not validate the keys or values specified in ``pdf_extra_keywords``."
+msgstr ""
+
 #: ../../source/80_keyword.rst:127
 msgid "fragments"
 msgstr ""

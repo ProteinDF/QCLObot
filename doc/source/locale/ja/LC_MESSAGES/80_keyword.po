@@ -126,6 +126,29 @@ msgid ""
 "directory is created on the current directory."
 msgstr "全てのフレーム分子は名前が必要です。この名前に応じて作業ディレクトリがカレントディレクトリの下に作成されます。"
 
+#: ../../source/80_keyword.rst:148
+msgid "pdf_extra_keywords"
+msgstr ""
+
+#: ../../source/80_keyword.rst:151
+msgid ""
+"Accepts a dictionary of arbitrary ProteinDF keywords under a frame "
+"definition. Each key-value pair is passed directly to the ProteinDF input "
+"as ``<key> = <value>``. If specified in the ``default`` task, other frames "
+"inherit the setting."
+msgstr ""
+"フレーム定義の下に、任意の ProteinDF キーワードを辞書形式で指定します。各キーと値のペアは ``<key> = <value>`` "
+"の形式で ProteinDF の入力にそのまま渡されます。``default`` タスクに指定すると、他のフレームにも引き継がれます。"
+
+#: ../../source/80_keyword.rst:155
+msgid ""
+"Refer to the ProteinDF documentation for available keywords and their "
+"values. QCLObot does not validate the keys or values specified in "
+"``pdf_extra_keywords``."
+msgstr ""
+"指定できるキーワードと値については、ProteinDF のドキュメントを参照してください。QCLObot は "
+"``pdf_extra_keywords`` に指定されたキーや値の検証を行いません。"
+
 #: ../../source/80_keyword.rst:127
 msgid "fragments"
 msgstr ""
