@@ -145,6 +145,24 @@ Accept values of the dictionary type. Replaces the default external commands. Th
 .. Specify the name of the DB file to be used.
 
 
+pdf_extra_keywords
+""""""""""""""""""
+
+Accepts a dictionary of arbitrary ProteinDF keywords under a frame definition.
+Each key-value pair is passed directly to the ProteinDF input as ``<key> = <value>``.
+If specified in the ``default`` task, other frames inherit the setting.
+
+Refer to the ProteinDF documentation for available keywords and their values.
+QCLObot does not validate the keys or values specified in ``pdf_extra_keywords``.
+
+.. code-block:: yaml
+
+  tasks:
+    - name: default
+      pdf_extra_keywords:
+        local_temp_path: /var/tmp/pdf_work
+
+
 fragments
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
