@@ -1,6 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
+import os
+import tempfile
 import unittest
 from qclobot.qcneutralize import QcNeutralize
 import proteindf_bridge as bridge
@@ -20,8 +22,11 @@ class TestNeutralize(unittest.TestCase):
 
         neutralize.run()
 
-        neutralize.atomgroup2pdb(neutralize.output_model,
-                                 "GDG_x.pdb")
+        with tempfile.TemporaryDirectory() as tmpdir:
+            neutralize.atomgroup2pdb(
+                neutralize.output_model,
+                os.path.join(tmpdir, "GDG_x.pdb"),
+            )
 
 def test_suite():
     """
